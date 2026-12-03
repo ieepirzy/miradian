@@ -1,0 +1,11 @@
+.git
+.github
+.env*
+tests
+design
+docs
+__pycache__
+node_modules
+*.md
+requirements-dev.txt
+pytest.ini

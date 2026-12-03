@@ -288,9 +288,11 @@ It defaults to loopback, so out of the box the server is reachable only from
 this host.
 
 The container runs as the vault directory's owning uid, so writes carry the uid
-the host expects -- which matters if the vault is a sync replica. The
-`miradian_data` volume (origo's persisted OAuth state) is chowned to that same
-uid on startup, so it stays writable across restarts too.
+the host expects -- which matters if the vault is a sync replica. Set `VAULT_UID`
+and `VAULT_GID` in `.env` to that owner (default 1000); compose builds the image
+to run as them, never as root. The `/state` and `/data` directories are created
+owned by that uid in the image, so fresh `miradian-state` and `miradian_data`
+volumes are writable too. The prebuilt GHCR image runs as uid 10001.
 
 ## Develop
 

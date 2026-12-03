@@ -10,7 +10,13 @@
 
 services:
   miradian:
-    build: .
+    build:
+      context: .
+      # The server runs as this uid/gid (no root, no privilege drop at start). Set
+      # them to the owner of VAULT_PATH on the host so notes keep that ownership.
+      args:
+        APP_UID: ${VAULT_UID:-1000}
+        APP_GID: ${VAULT_GID:-1000}
     container_name: miradian
     restart: unless-stopped
     volumes:
